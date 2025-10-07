@@ -1,0 +1,167 @@
+/* === General Page Styles === */
+body { 
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4; 
+}
+
+.navbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  background: #2e7d32; 
+  padding: 15px 30px; 
+  color: white; 
+}
+
+.navbar .title { 
+  font-size: 22px; 
+  font-weight: bold; 
+}
+
+.navbar ul { 
+  list-style: none; 
+  margin: 0; 
+  padding: 0; 
+  display: flex; 
+  gap: 20px; 
+}
+
+.navbar ul li a { 
+  text-decoration: none; 
+  color: white; 
+  font-weight: bold; 
+}
+
+.navbar ul li a:hover { 
+  color: #61f161; 
+}
+
+.content { 
+  padding: 30px; 
+  text-align: center; 
+}
+
+.card { 
+  background: white; 
+  padding: 20px; 
+  margin: 20px auto; 
+  width: 100%; 
+  max-width: 1000px; 
+  border-radius: 8px; 
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.2); 
+}
+
+h2 { 
+  color: #2e7d32; 
+}
+
+/* === Table === */
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 20px; 
+}
+
+table, th, td { 
+  border: 1px solid #ccc;
+}
+
+th, td { 
+  padding: 10px;
+  text-align: center;
+}
+
+th { 
+  background-color: #2e7d32; 
+  color: white;
+}
+
+/* === Buttons === */
+button { 
+  background: #2e7d32; 
+  color: white; 
+  padding: 8px 14px; 
+  border: none; 
+  border-radius: 30px;
+  cursor: pointer; 
+}
+
+button:hover { 
+  background: #1b5e20; 
+}
+
+/* === Modal === */
+.modal { 
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5); 
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 420px;                /* ✅ keeps modal balanced */
+  max-width: 90%;              /* ✅ responsive on smaller screens */
+  text-align: left;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  max-height: 90vh;            /* ✅ prevent overflow on smaller screens */
+  overflow-y: auto;            /* scrolls inside modal if too full */
+}
+
+.close {
+  float: right;
+  font-size: 20px;
+  cursor: pointer; 
+}
+
+/* === Form === */
+.form-group {
+  margin-bottom: 15px; 
+}
+
+label { 
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold; 
+}
+
+/* === Input and Textarea === */
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc; 
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  overflow-wrap: break-word;  /* ✅ break long words if needed */
+  word-wrap: break-word;
+}
+
+/* Prevent long input from stretching the modal */
+input {
+  white-space: nowrap;         /* text stays on one line */
+  overflow-x: auto;            /* horizontal scroll inside input */
+}
+
+/* Keep textarea scrollable, not expanding */
+textarea {
+  min-height: 100px;
+  height: 100px;          /* ✅ fixed height */
+  max-height: 150px;
+  resize: none;
+  overflow-y: auto;        /* ✅ scroll only when full */
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

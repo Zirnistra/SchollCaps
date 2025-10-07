@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients - Clinic Management System</title>
+  <link rel="stylesheet" href="{% static 'users/patients.css' %}"></head>
+<body>
+  <div class="navbar">
+    <div class="title">Clinic Management System</div>
+    <ul>
+      <li><a href="{% url 'home'%}">Home</a></li>
+      <li><a href="{% url 'patients'%}">Patients</a></li>
+      <li><a href="{% url 'medicine'%}">Medicines</a></li>
+      <li><a href="#">Appointments</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <input type="text" id="searchInput" placeholder="Search patients..." onkeyup="filterPatients()" 
+      style="
+        width: 50%;
+        padding: 8px 12px;
+        margin: 15px 0;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+      ">
+      <h2>Patients List</h2>
+      <button onclick="openForm()">+ Add Patient</button>
+
+
+      <!-- Table -->
+      <table id="usersTable">
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Medicine</th>
+          <th>Symptoms</th>
+          <th>Doctor</th>
+          <th>Date of Consultation</th>
+          <th>Actions</th>
+        </tr>
+        <tr><td colspan="6">Loading...</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Form -->
+  <div id="patientModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeForm()">&times;</span>
+      <h3>Add Patient</h3>
+      <form id="patientForm">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lastName" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label>Medicine</label>
+          <input type="text" id="medicine" required>
+        </div>
+        <div class="form-group">
+          <label>Symptoms</label>
+          <textarea id="symptoms" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Doctor</label>
+          <input type="text" id="doctor" required>
+        </div>
+        <div class="form-group">
+          <input type="datetime-local" id="date_of_consultation" hidden>
+        </div>
+        <button type="button" onclick="savePatient()">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="{% static 'users/patients.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Management System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family:arial;
+      background-color: #f4f4f4;
+    }
+
+    /* Top green bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2e7d32; /* Dark green */
+      padding: 15px 30px;
+      color: white;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .navbar .title {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar ul li {
+      display: inline;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: rgb(240, 236, 236);
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #61f161; /* light green hover */
+    }
+
+    /* Content section */
+    .content {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .card {
+      background: rgb(255, 255, 255);
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar with navigation -->
+  <div class="navbar">
+    <div class="title">Clinic Management System</div>
+    <ul>
+      <li><a href="{% url 'home'%}">Home</a></li>
+      <li><a href="{% url 'patients'%}">Patients</a></li>
+      <li><a href="{% url 'medicine'%}">Medicines</a></li>
+      <li><a href="#">Appointments</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="card">
+      <h2>Welcome to the Clinic Inventory System</h2>
+      <p>Manage your Medicines, Patients, Appointments, and Symptoms efficiently.</p>
+    </div>
+  </div>
+
+</body>
+</html>
